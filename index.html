@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina AI - NexaCode GmbH</title>
+    <meta name="description" content="Lumina AI: KI-gestützte Desktop-Anwendung zur Bildverarbeitung">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Aufgabe 1 & 3: Barrierefreiheit & Marke (Farbschema) */
+        :root {
+            --bg-color: #F8F9FA;
+            --text-color: #333333;
+            --primary-color: #8A2BE2; /* Markenfarbe: Neon-Lila */
+            --secondary-color: #00FFFF; /* Markenfarbe: Cyan */
+            --focus-outline: 3px solid #005fcc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif; /* Gut lesbar, WCAG freundlich */
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Zugängliche Fokus-Zustände (Tastaturigation) */
+        *:focus-visible {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 2px solid #eaeaea;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Simuliertes Prisma-Logo */
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            margin: 0 0.2rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: #eaeaea;
+            color: var(--primary-color);
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .page-section {
+            display: none; /* JS steuert die Sichtbarkeit */
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Carousel Styling */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin-bottom: 3rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .carousel-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .carousel-dot.active {
+            background-color: var(--secondary-color);
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .carousel-btn.prev {
+            left: 20px;
+        }
+
+        .carousel-btn.next {
+            right: 20px;
+        }
+
+        /* Produkt & Webshop Styling */
+        .hero {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(to right, rgba(138,43,226,0.1), rgba(0,255,255,0.1));
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-top: 0;
+        }
+
+        .btn-buy {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-buy:hover {
+            background-color: #721ab8;
+        }
+
+        .products {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 3px solid #ddd;
+            padding: 2.5rem;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+
+        .product-card h2 {
+            font-size: 1.8rem;
+            margin: 1rem 0;
+        }
+
+        .product-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 1.5rem 0;
+            text-shadow: 0 2px 4px rgba(138,43,226,0.1);
+        }
+
+        .product-card .btn-buy {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.3rem;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background-color: rgba(138, 43, 226, 0.1);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .badge-popular {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 1.5rem 0;
+            text-align: left;
+            margin: 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .product-card.featured {
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.2), 0 12px 24px rgba(0,0,0,0.15);
+            transform: scale(1.02);
+        }
+
+        .product-card.featured:hover {
+            transform: scale(1.02) translateY(-10px);
+        }
+
+        /* Formulare */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo" aria-label="Startseite">
+        <div class="logo-icon" aria-hidden="true"></div>
+        Lumina AI
+    </a>
+    <nav aria-label="Hauptnavigation">
+        <button onclick="showPage('shop')" class="nav-btn active" aria-current="page">Startseite</button>
+        <button onclick="showPage('products')" class="nav-btn">Produkte</button>
+        <button onclick="showPage('about')" class="nav-btn">Über uns</button>
+        <button onclick="showPage('license')" class="nav-btn">Lizenzen</button>
+        <button onclick="showPage('privacy')" class="nav-btn">Datenschutz</button>
+        <button onclick="showPage('impressum')" class="nav-btn">Impressum & Kontakt</button>
+    </nav>
+</header>
+
+<main>
+    <section id="shop" class="page-section active">
+        <div class="carousel-container">
+            <div class="carousel">
+                <div class="carousel-slide active">
+                    <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80" alt="Ein Fotograf bearbeitet Bilder am Laptop im Studio">
+                </div>
+<!--                <div class="carousel-slide">-->
+<!--                    <img src="https://images.unsplash.com/photo-1516035069371-29ad0afe3f3d?auto=format&fit=crop&w=1200&q=80" alt="Professionelle DSLR-Kamera auf Holztisch">-->
+<!--                </div>-->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1200&q=80" alt="Person mit Kamera im Freien bei Sonnenuntergang">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1611532736579-6b16e2b50449?auto=format&fit=crop&w=1200&q=80" alt="Laptop mit Bildbearbeitungssoftware">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=1200&q=80" alt="Fotografie-Equipment und Licht-Setups">
+                </div>
+            </div>
+            <button class="carousel-btn prev" onclick="changeSlide(-1)" aria-label="Vorheriges Bild">❮</button>
+            <button class="carousel-btn next" onclick="changeSlide(1)" aria-label="Nächstes Bild">❯</button>
+            <div class="carousel-controls">
+                <span class="carousel-dot active" onclick="goToSlide(0)"></span>
+                <span class="carousel-dot" onclick="goToSlide(1)"></span>
+                <span class="carousel-dot" onclick="goToSlide(2)"></span>
+                <span class="carousel-dot" onclick="goToSlide(3)"></span>
+            </div>
+        </div>
+
+        <div class="hero">
+            <h1>Perfekte Fotos im Handumdrehen.</h1>
+            <p>Nutzen Sie die Kraft der KI zur Rauschunterdrückung und Stapelverarbeitung.</p>
+            <button class="btn-buy" onclick="playMockTrademarkSound()" aria-label="Lumina AI Demo starten und Hörmarke abspielen">
+                Lumina AI Demo Starten
+            </button>
+        </div>
+
+        <div class="products">
+            <div class="product-card">
+                <h2>Lumina AI (Free)</h2>
+                <p>Basisversion mit Wasserzeichen.</p>
+                <div class="product-price">0 €</div>
+                <button class="btn-buy">Download</button>
+            </div>
+            <div class="product-card">
+                <h2>Lumina AI (Pro)</h2>
+                <p>Voller Funktionsumfang, kein Wasserzeichen, Lifetime-Lizenz.</p>
+                <div class="product-price">149,00 €</div>
+                <button class="btn-buy" onclick="alert('Mock: Zum Warenkorb hinzugefügt!')">Jetzt Kaufen</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="page-section">
+        <h1>Unsere Produkte</h1>
+        <p>Finden Sie die perfekte Lösung für Ihre Anforderungen. Von kostenlos bis zur Premium-Edition mit allen Funktionen.</p>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-badge">Kostenlos</div>
+                <h2>Lumina AI (Free)</h2>
+                <p>Perfekt zum Ausprobieren</p>
+                <ul class="feature-list">
+                    <li>✓ KI-gestützte Rauschunterdrückung</li>
+                    <li>✓ Stapelverarbeitung (bis 10 Bilder)</li>
+                    <li>✓ Grundlegende Filter</li>
+                    <li>✗ Wasserzeichen auf Bildern</li>
+                    <li>✗ Export in allen Formaten</li>
+                </ul>
+                <div class="product-price">0,00 €</div>
+                <button class="btn-buy">Jetzt Herunterladen</button>
+            </div>
+
+            <div class="product-card featured">
+                <div class="product-badge badge-popular">Beliebteste</div>
+                <h2>Lumina AI (Pro)</h2>
+                <p>Vollständige Kontrolle über Ihre Fotos</p>
+                <ul class="feature-list">
+                    <li>✓ KI-gestützte Rauschunterdrückung</li>
+                    <li>✓ Unbegrenzte Stapelverarbeitung</li>
+                    <li>✓ Alle Filter und Effekte</li>
+                    <li>✓ Kein Wasserzeichen</li>
+                    <li>✓ Export in allen Formaten</li>
+                    <li>✓ Lifetime-Updates</li>
+                </ul>
+                <div class="product-price">149,00 €</div>
+                <button class="btn-buy" onclick="alert('Mock: Zum Warenkorb hinzugefügt!')">Jetzt Kaufen</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">Team</div>
+                <h2>Lumina AI (Team)</h2>
+                <p>Für kleine bis mittlere Teams</p>
+                <ul class="feature-list">
+                    <li>✓ Alle Pro-Features</li>
+                    <li>✓ 5 Benutzerlizenzen</li>
+                    <li>✓ Cloud-Synchronisation</li>
+                    <li>✓ Projekt-Management</li>
+                    <li>✓ Team-Support (E-Mail)</li>
+                    <li>✓ Jährliche Updates</li>
+                </ul>
+                <div class="product-price">599,00 €</div>
+                <button class="btn-buy" onclick="alert('Mock: Zum Warenkorb hinzugefügt!')">Jetzt Kaufen</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">Enterprise</div>
+                <h2>Lumina AI (Enterprise)</h2>
+                <p>Maßgeschneidertes für Unternehmen</p>
+                <ul class="feature-list">
+                    <li>✓ Alle Team-Features</li>
+                    <li>✓ Unbegrenzte Benutzerlizenzen</li>
+                    <li>✓ Dedizierter Server</li>
+                    <li>✓ API & Integrationen</li>
+                    <li>✓ Premium Support (24/7)</li>
+                    <li>✓ Custom Development</li>
+                </ul>
+                <div class="product-price">/</div>
+                <button class="btn-buy" onclick="alert('Mock: Kontaktformular wird geöffnet!')">Kontakt aufnehmen</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 4rem; padding: 2rem; background: linear-gradient(to right, rgba(138,43,226,0.05), rgba(0,255,255,0.05)); border-radius: 8px;">
+            <h2 style="text-align: center;">Comparison Matrix</h2>
+            <table style="width:100%; border-collapse: collapse; text-align: center; margin-top: 1.5rem;">
+                <tr style="border-bottom: 2px solid var(--primary-color);">
+                    <th style="text-align: left; padding: 1rem;">Feature</th>
+                    <th style="padding: 1rem;">Free</th>
+                    <th style="padding: 1rem;">Pro</th>
+                    <th style="padding: 1rem;">Team</th>
+                    <th style="padding: 1rem;">Enterprise</th>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="text-align: left; padding: 1rem;"><strong>Preis/Jahr</strong></td>
+                    <td style="padding: 1rem;">0 €</td>
+                    <td style="padding: 1rem;">149 €</td>
+                    <td style="padding: 1rem;">599 €</td>
+                    <td style="padding: 1rem;">Individuell</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="text-align: left; padding: 1rem;"><strong>Benutzer</strong></td>
+                    <td style="padding: 1rem;">1</td>
+                    <td style="padding: 1rem;">1</td>
+                    <td style="padding: 1rem;">5</td>
+                    <td style="padding: 1rem;">Unbegrenzt</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="text-align: left; padding: 1rem;"><strong>Rauschunterdrückung</strong></td>
+                    <td style="padding: 1rem;">✓</td>
+                    <td style="padding: 1rem;">✓</td>
+                    <td style="padding: 1rem;">✓</td>
+                    <td style="padding: 1rem;">✓</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="text-align: left; padding: 1rem;"><strong>Stapelverarbeitung</strong></td>
+                    <td style="padding: 1rem;">Bis 10</td>
+                    <td style="padding: 1rem;">Unbegrenzt</td>
+                    <td style="padding: 1rem;">Unbegrenzt</td>
+                    <td style="padding: 1rem;">Unbegrenzt</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="text-align: left; padding: 1rem;"><strong>Cloud-Sync</strong></td>
+                    <td style="padding: 1rem;">✗</td>
+                    <td style="padding: 1rem;">✗</td>
+                    <td style="padding: 1rem;">✓</td>
+                    <td style="padding: 1rem;">✓</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; padding: 1rem;"><strong>Support</strong></td>
+                    <td style="padding: 1rem;">Community</td>
+                    <td style="padding: 1rem;">E-Mail</td>
+                    <td style="padding: 1rem;">E-Mail</td>
+                    <td style="padding: 1rem;">24/7 Phone</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section id="about" class="page-section">
+        <h1>Über NexaCode</h1>
+        <p>Wir sind ein 5-köpfiges Team aus Wien, das die Fotobearbeitung revolutionieren will. Unser Flaggschiff ist <strong>Lumina AI</strong>.</p>
+
+        <h2>Unsere Markenidentität</h2>
+        <ul>
+            <li><strong>Wortbildmarke:</strong> Der Schriftzug „Lumina AI“ kombiniert mit unserem stilisierten, leuchtenden Prisma-Logo. Es steht für die Aufspaltung und Perfektionierung von Licht (Nizza-Klasse 9 & 42).</li>
+            <li><strong>Farbmarke:</strong> Unser charakteristischer Gradient von Neon-Lila zu Cyan spiegelt Kreativität und Technologie wider.</li>
+            <li><strong>Hörmarke:</strong> Der aufsteigende Akkord beim Starten der Software signalisiert Einsatzbereitschaft.</li>
+        </ul>
+    </section>
+
+    <section id="license" class="page-section">
+        <h1>Endbenutzer-Lizenzvertrag (EULA)</h1>
+        <p><strong>1. Erworbene Nutzungsrechte:</strong> Mit dem Kauf der Lumina AI Pro-Lizenz erwerben Sie ein nicht-exklusives, weltweites Recht, die Software auf bis zu zwei (2) eigenen Geräten für private und kommerzielle Zwecke zu nutzen.</p>
+        <p><strong>2. Verbleibende Rechte:</strong> Alle Urheberrechte, Markenrechte und Patente an der Software und dem Quellcode verbleiben vollumfänglich bei der NexaCode GmbH. Es ist untersagt, die Software zu dekompilieren (Reverse Engineering) oder weiterzuverkaufen.</p>
+        <p><strong>3. Haftungsbeschränkung:</strong> Die Software wird "wie besehen" (as is) bereitgestellt. Die NexaCode GmbH haftet nur für Vorsatz und grobe Fahrlässigkeit. Wir übernehmen keine Haftung für Datenverluste (z. B. zerstörte Originalfotos) – der Nutzer ist zur regelmäßigen Datensicherung verpflichtet.</p>
+    </section>
+
+    <section id="privacy" class="page-section">
+        <h1>Datenschutzerklärung</h1>
+        <p><strong>1. Webshop & Account:</strong> Wenn Sie ein Abo abschließen, speichern wir Ihren Namen, E-Mail und Rechnungsadresse gem. Art. 6 Abs. 1 lit. b DSGVO zur Vertragserfüllung.</p>
+        <p><strong>2. Kontaktformular:</strong> Anfragen über unser Formular werden ausschließlich zur Bearbeitung gespeichert.</p>
+        <p><strong>3. Analyse-Tools & Cookies:</strong> Wir verwenden technisch notwendige Cookies für den Warenkorb. Optionale Analyse-Cookies werden nur nach Ihrer expliziten Zustimmung gesetzt.</p>
+    </section>
+
+    <section id="impressum" class="page-section">
+        <h1>Impressum</h1>
+        <p>Informationspflicht laut §5 E-Commerce Gesetz, §14 Unternehmensgesetzbuch, §63 Gewerbeordnung und Offenlegungspflicht laut §25 Mediengesetz.</p>
+        <p><strong>NexaCode GmbH</strong><br>
+            Start-Up-Gasse 1, 1010 Wien, Österreich<br>
+            <strong>Unternehmensgegenstand:</strong> IT-Dienstleistungen und Softwareentwicklung<br>
+            <strong>UID-Nummer:</strong> ATU12345678<br>
+            <strong>Tel.:</strong> +43 1 234 5678<br>
+            <strong>E-Mail:</strong> office@nexacode.at</p>
+
+        <h2>Erklärung zur Barrierefreiheit</h2>
+        <p>Die NexaCode GmbH ist bemüht, ihren Webshop im Einklang mit der Richtlinie (EU) 2016/2102 barrierefrei zugänglich zu machen. Diese Website ist überwiegend mit WCAG 2.2 AA vereinbar. Bei Problemen kontaktieren Sie uns bitte über das obige Formular.</p>
+        <hr style="margin: 3rem 0; border: 1px solid #ddd;">
+        <h2>Kontakt</h2>
+        <form onsubmit="event.preventDefault(); alert('Mock: Nachricht gesendet!');">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required aria-required="true">
+            </div>
+            <div class="form-group">
+                <label for="email">E-Mail:</label>
+                <input type="email" id="email" required aria-required="true">
+            </div>
+            <div class="form-group">
+                <label for="message">Nachricht:</label>
+                <textarea id="message" rows="4" required aria-required="true"></textarea>
+            </div>
+            <button type="submit" class="btn-buy">Senden</button>
+        </form>
+    </section>
+
+    <section id="credits" class="page-section">
+        <h1>Urheberrechtshinweise (Credits)</h1>
+        <table style="width:100%; border-collapse: collapse; text-align: left;">
+            <tr style="border-bottom: 2px solid #ddd;">
+                <th>Medium</th><th>Quelle</th><th>Lizenz</th>
+            </tr>
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td>Schriftart "Inter"</td><td>Google Fonts</td><td>SIL Open Font License</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td>Hero Bild</td><td>Unsplash</td><td>Unsplash License (Public Domain ähnlich)</td>
+            </tr>
+            <tr>
+                <td>Hörmarke (Audio-API)</td><td>Generiert per JS</td><td>Eigentum NexaCode GmbH</td>
+            </tr>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 NexaCode GmbH. Alle Rechte vorbehalten. | <a href="#" onclick="showPage('credits')">Mediennachweise & Credits</a></p>
+</footer>
+
+<script>
+    // Carousel functionality
+    let currentSlide = 0;
+    let autoPlayInterval;
+    const totalSlides = 4;
+
+    function showSlide(index) {
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+
+        if (index >= totalSlides) currentSlide = 0;
+        if (index < 0) currentSlide = totalSlides - 1;
+
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            if (i === currentSlide) {
+                slide.classList.add('active');
+            }
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.remove('active');
+            if (i === currentSlide) {
+                dot.classList.add('active');
+            }
+        });
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        showSlide(currentSlide);
+        resetAutoPlay();
+    }
+
+    function goToSlide(index) {
+        currentSlide = index;
+        showSlide(currentSlide);
+        resetAutoPlay();
+    }
+
+    function autoPlayCarousel() {
+        currentSlide++;
+        showSlide(currentSlide);
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoPlayInterval);
+        autoPlayInterval = setInterval(autoPlayCarousel, 5000);
+    }
+
+    // Start carousel auto-play
+    autoPlayInterval = setInterval(autoPlayCarousel, 5000);
+
+    // Einfacher Router: Versteckt alle Sektionen und zeigt die ausgewählte an
+    function showPage(pageId) {
+        // Verstecke alle Seiten
+        const sections = document.querySelectorAll('.page-section');
+        sections.forEach(section => section.classList.remove('active'));
+
+        // Setze den aktiven Button im Menü (für A11y und UI)
+        const navButtons = document.querySelectorAll('.nav-btn');
+        navButtons.forEach(btn => {
+            btn.classList.remove('active');
+            btn.removeAttribute('aria-current');
+        });
+
+        // Zeige die gewünschte Seite
+        document.getElementById(pageId).classList.add('active');
+
+        // Finde den Button, der zur Seite gehört, und markiere ihn
+        const activeBtn = Array.from(navButtons).find(btn => btn.getAttribute('onclick').includes(pageId));
+        if(activeBtn) {
+            activeBtn.classList.add('active');
+            activeBtn.setAttribute('aria-current', 'page');
+        }
+
+        // Scrolle nach oben
+        window.scrollTo(0, 0);
+    }
+
+    // Aufgabe 3: Hörmarke simulieren (Web Audio API, erfordert keine externe Sound-Datei)
+    function playMockTrademarkSound() {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+        // Akkord simulieren (C major aufsteigend)
+        const frequencies = [261.63, 329.63, 392.00, 523.25];
+
+        frequencies.forEach((freq, index) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            const startTime = ctx.currentTime + (index * 0.15);
+
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(0.3, startTime + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + 1.5);
+
+            osc.start(startTime);
+            osc.stop(startTime + 1.5);
+        });
+    }
+</script>
+</body>
+</html>
