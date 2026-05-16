@@ -339,17 +339,180 @@
         }
 
         footer {
-            background-color: #333;
+            background-color: #1a1a1a;
             color: white;
-            text-align: center;
-            padding: 1rem;
+            padding: 2rem;
             margin-top: auto;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+        }
+
+        footer h4 {
+            color: var(--secondary-color);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        footer ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer ul li a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
         }
 
         footer a {
             color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
             text-decoration: underline;
+        }
+
+        /* Erweiterte Styling für rechtliche Seiten */
+        .legal-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .legal-section h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .legal-section h3 {
+            color: #555;
+            margin-top: 1.5rem;
+        }
+
+        .legal-section p, .legal-section li {
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .legal-section ul, .legal-section ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .legal-section li {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Icon Dekoration */
+        .section-icon {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Comparison Table Styling */
+        .features-comparison {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+        }
+
+        .features-comparison th, .features-comparison td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features-comparison th {
+            background-color: rgba(138, 43, 226, 0.1);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .features-comparison tr:hover {
+            background-color: rgba(138, 43, 226, 0.02);
+        }
+
+        /* Credits Tabellenformat */
+        .credits-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .credits-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .credits-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .credits-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .credits-table tr:hover {
+            background-color: rgba(138, 43, 226, 0.02);
+        }
+
+        .license-badge {
+            display: inline-block;
+            background-color: rgba(0, 255, 255, 0.15);
+            color: #005f9c;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: rgba(138, 43, 226, 0.08);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        .info-box strong {
+            color: var(--primary-color);
+        }
+
+        /* Kontaktformular verschönern */
+        input:focus, textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+        }
+
+        .form-group input[type="submit"], .form-group button {
+            background-color: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .form-group input[type="submit"]:hover, .form-group button:hover {
+            background-color: #721ab8;
         }
     </style>
 </head>
@@ -366,7 +529,7 @@
         <button onclick="showPage('about')" class="nav-btn">Über uns</button>
         <button onclick="showPage('license')" class="nav-btn">Lizenzen</button>
         <button onclick="showPage('privacy')" class="nav-btn">Datenschutz</button>
-        <button onclick="showPage('impressum')" class="nav-btn">Impressum & Kontakt</button>
+        <button onclick="showPage('impressum')" class="nav-btn">Impressum</button>
     </nav>
 </header>
 
@@ -419,7 +582,7 @@
                 <h2>Lumina AI (Pro)</h2>
                 <p>Voller Funktionsumfang, kein Wasserzeichen, Lifetime-Lizenz.</p>
                 <div class="product-price">149,00 €</div>
-                <button class="btn-buy" onclick="alert('Mock: Zum Warenkorb hinzugefügt!')">Jetzt Kaufen</button>
+                <button class="btn-buy" onclick="alert('Zum Warenkorb hinzugefügt!')">Jetzt Kaufen</button>
             </div>
         </div>
     </section>
@@ -457,7 +620,7 @@
                     <li>✓ Lifetime-Updates</li>
                 </ul>
                 <div class="product-price">149,00 €</div>
-                <button class="btn-buy" onclick="alert('Mock: Zum Warenkorb hinzugefügt!')">Jetzt Kaufen</button>
+                <button class="btn-buy" onclick="alert('Zum Warenkorb hinzugefügt!')">Jetzt Kaufen</button>
             </div>
 
             <div class="product-card">
@@ -473,7 +636,7 @@
                     <li>✓ Jährliche Updates</li>
                 </ul>
                 <div class="product-price">599,00 €</div>
-                <button class="btn-buy" onclick="alert('Mock: Zum Warenkorb hinzugefügt!')">Jetzt Kaufen</button>
+                <button class="btn-buy" onclick="alert('Zum Warenkorb hinzugefügt!')">Jetzt Kaufen</button>
             </div>
 
             <div class="product-card">
@@ -489,7 +652,7 @@
                     <li>✓ Custom Development</li>
                 </ul>
                 <div class="product-price">/</div>
-                <button class="btn-buy" onclick="alert('Mock: Kontaktformular wird geöffnet!')">Kontakt aufnehmen</button>
+                <button class="btn-buy" onclick="alert('Kontaktformular wird geöffnet!')">Kontakt aufnehmen</button>
             </div>
         </div>
 
@@ -562,71 +725,511 @@
     </section>
 
     <section id="license" class="page-section">
-        <h1>Endbenutzer-Lizenzvertrag (EULA)</h1>
-        <p><strong>1. Erworbene Nutzungsrechte:</strong> Mit dem Kauf der Lumina AI Pro-Lizenz erwerben Sie ein nicht-exklusives, weltweites Recht, die Software auf bis zu zwei (2) eigenen Geräten für private und kommerzielle Zwecke zu nutzen.</p>
-        <p><strong>2. Verbleibende Rechte:</strong> Alle Urheberrechte, Markenrechte und Patente an der Software und dem Quellcode verbleiben vollumfänglich bei der NexaCode GmbH. Es ist untersagt, die Software zu dekompilieren (Reverse Engineering) oder weiterzuverkaufen.</p>
-        <p><strong>3. Haftungsbeschränkung:</strong> Die Software wird "wie besehen" (as is) bereitgestellt. Die NexaCode GmbH haftet nur für Vorsatz und grobe Fahrlässigkeit. Wir übernehmen keine Haftung für Datenverluste (z. B. zerstörte Originalfotos) – der Nutzer ist zur regelmäßigen Datensicherung verpflichtet.</p>
+        <h1>📋 Endbenutzer-Lizenzvertrag (EULA)</h1>
+        <p><em>Gültig ab: 16. Mai 2026 | Version 1.0</em></p>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">✓</span> 1. Erworbene Nutzungsrechte</h2>
+            <p>Mit dem Kauf oder Download einer Lizenz für <strong>Lumina AI</strong> erwerben Sie ein nicht-exklusives, nicht-abtrung- und weltweites Recht, die Software auf den folgenden Bedingungen zu nutzen:</p>
+            <ul>
+                <li><strong>Lumina AI (Free):</strong> Kostenlose Nutzung auf unbegrenzt vielen Geräten für persönliche Zwecke mit Wasserzeichen</li>
+                <li><strong>Lumina AI (Pro):</strong> Nutzung auf bis zu zwei (2) eigenen Geräten für private und kommerzielle Zwecke ohne Wasserzeichen (Lifetime-Lizenz)</li>
+                <li><strong>Lumina AI (Team):</strong> Lizenz für 5 namentlich benannte Benutzer, Cloud-Synchronisation und Projektmanagement</li>
+                <li><strong>Lumina AI (Enterprise):</strong> Unbegrenzte Benutzerlizenzen mit dediziertem Server und API-Zugriff</li>
+            </ul>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">⚖️</span> 2. Verbleibende Rechte</h2>
+            <p>Die folgenden Rechte verbleiben vollumfänglich bei der <strong>NexaCode GmbH</strong>:</p>
+            <ul>
+                <li>Alle Urheberrechte (© 2026) an der Software und dem Quellcode</li>
+                <li>Alle Markenrechte (einschließlich „Lumina AI", Logos, Farbmarke, Hörmarke)</li>
+                <li>Alle Patentrechte und Geschäftsgeheimnisse</li>
+                <li>Das Recht zur Weiterentwicklung, Lizenzierung und zum Verkauf der Software</li>
+            </ul>
+            <div class="info-box">
+                <strong>⚠️ Verbotene Nutzungen:</strong> Es ist untersagt, die Software zu dekompilieren (Reverse Engineering), zu modifizieren, zu decompilieren oder in anderer Form zu ändern. Der Verkauf oder die Weitergabe der Lizenz an Dritte ist nicht gestattet.
+            </div>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🛡️</span> 3. Haftungsbeschränkung</h2>
+            <p>Die Software wird unter ausdrücklicher Berücksichtigung der folgenden Bedingungen bereitgestellt:</p>
+            <ul>
+                <li><strong>„Wie besehen" (as-is):</strong> Die Software wird ohne Gewährleistung von Fehlern oder Unterbrechungen bereitgestellt</li>
+                <li><strong>Haftungsbeschränkung:</strong> NexaCode GmbH haftet nur für Vorsatz und grobe Fahrlässigkeit</li>
+                <li><strong>Haftungsausschluss für Datenverlust:</strong> Wir übernehmen keine Haftung für Datenverluste, Beschädigungen oder nicht wiederherstellbare Dateien. Der Nutzer ist zur regelmäßigen Datensicherung verpflichtet</li>
+                <li><strong>Maximalhaftung:</strong> Die Haftung von NexaCode ist auf den Kaufpreis beschränkt</li>
+            </ul>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🔄</span> 4. Update & Support</h2>
+            <ul>
+                <li><strong>Pro & Team Lizenzen:</strong> Kostenlose Updates und Sicherheits-Patches</li>
+                <li><strong>Free Version:</strong> Updates auf Ermessen von NexaCode</li>
+                <li><strong>Support-Kanäle:</strong> E-Mail-Support für Pro/Team, Community-Forum für Free</li>
+            </ul>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🚫</span> 5. Beendigung</h2>
+            <p>Diese Lizenz und das Recht zur Nutzung der Software endet sofort, wenn Sie gegen die Bedingungen dieses Vertrags verstoßen. Bei Beendigung müssen Sie alle Kopien der Software löschen und alle Dateien vernichten, die Sie mit der Software erstellt haben, sofern nicht anders vereinbart.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">📝</span> 6. Geltendes Recht</h2>
+            <p>Dieser Lizenzvertrag unterliegt den Gesetzen der Republik Österreich. Alle Streitigkeiten werden vor den zuständigen Gerichten in Wien beigelegt.</p>
+        </div>
     </section>
 
     <section id="privacy" class="page-section">
-        <h1>Datenschutzerklärung</h1>
-        <p><strong>1. Webshop & Account:</strong> Wenn Sie ein Abo abschließen, speichern wir Ihren Namen, E-Mail und Rechnungsadresse gem. Art. 6 Abs. 1 lit. b DSGVO zur Vertragserfüllung.</p>
-        <p><strong>2. Kontaktformular:</strong> Anfragen über unser Formular werden ausschließlich zur Bearbeitung gespeichert.</p>
-        <p><strong>3. Analyse-Tools & Cookies:</strong> Wir verwenden technisch notwendige Cookies für den Warenkorb. Optionale Analyse-Cookies werden nur nach Ihrer expliziten Zustimmung gesetzt.</p>
+        <h1>🔒 Datenschutzerklärung</h1>
+        <p><em>Gültig ab: 16. Mai 2026 | Letzte Aktualisierung: 16. Mai 2026</em></p>
+        <p>Diese Datenschutzerklärung erklärt, wie die <strong>NexaCode GmbH</strong> personenbezogene Daten gemäß der Datenschutz-Grundverordnung (DSGVO) und des österreichischen Datenschutzgesetzes behandelt.</p>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">📊</span> 1. Verantwortliche Person</h2>
+            <p><strong>NexaCode GmbH</strong><br>
+            Start-Up-Gasse 1, 1010 Wien, Österreich<br>
+            E-Mail: office@nexacode.at<br>
+            Tel.: +43 1 234 5678</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🛒</span> 2. Webshop & Benutzerkonten</h2>
+            <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung)</p>
+            <p>Wenn Sie ein Konto erstellen oder ein Produkt erwerben, speichern wir folgende Daten:</p>
+            <ul>
+                <li>Vor- und Nachname</li>
+                <li>E-Mail-Adresse</li>
+                <li>Rechnungsadresse und eventuell Lieferadresse</li>
+                <li>Zahlungsinformationen (Token, nicht die Kartennummern selbst)</li>
+                <li>Aktivitätsverlauf (Downloads, Lizenzierungen)</li>
+            </ul>
+            <p><strong>Speicherdauer:</strong> Solange das Benutzerkonto aktiv ist, plus 7 Jahre für Rechnungen (österreichisches Steuerrecht).</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">📮</span> 3. Kontaktformular</h2>
+            <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (Einwilligung) oder Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse)</p>
+            <p>Wenn Sie unser Kontaktformular verwenden, speichern wir Ihre Anfrage ausschließlich zur Bearbeitung Ihres Anliegens. Diese Daten werden nicht an Dritte weitergegeben, außer wenn rechtlich erforderlich.</p>
+            <p><strong>Speicherdauer:</strong> Bis zur Beantwortung Ihrer Anfrage plus 30 Tage.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🍪</span> 4. Cookies & Tracking</h2>
+            <p><strong>Technisch notwendige Cookies:</strong> Wir verwenden Cookies für:</p>
+            <ul>
+                <li>Session-Verwaltung (Warenkorb, Anmeldezustand)</li>
+                <li>CSRF-Schutz</li>
+                <li>Spracheinstellungen</li>
+            </ul>
+            <p><strong>Analyse-Cookies:</strong> Wir nutzen optional <em>Google Analytics</em> (anonymisiert) zur Verbesserung unseres Webshops. Diese aktivieren Sie nur nach expliziter Zustimmung.</p>
+            <p><strong>Opt-Out:</strong> Sie können Ihre Zustimmung jederzeit widerrufen, indem Sie Ihre Cookie-Einstellungen anpassen.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🔐</span> 5. Weitergabe an Dritte</h2>
+            <p>Ihre personenbezogenen Daten werden nicht an Dritte weitergegeben, außer:</p>
+            <ul>
+                <li><strong>Zahlungsdienstleister:</strong> (z. B. Stripe, PayPal) zur Abwicklung von Zahlungen</li>
+                <li><strong>E-Mail-Dienste:</strong> (z. B. SendGrid) zum Versand von Transaktions-E-Mails</li>
+                <li><strong>Behörden:</strong> wenn rechtlich verpflichtet (z. B. Steuerbehörden)</li>
+            </ul>
+            <p>Diese Partner sind ebenfalls an die DSGVO gebunden.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">✋</span> 6. Ihre Rechte</h2>
+            <p>Gemäß der DSGVO haben Sie folgende Rechte:</p>
+            <ul>
+                <li><strong>Recht auf Auskunft:</strong> Sie können anfordern, welche Daten wir speichern</li>
+                <li><strong>Recht auf Berichtigung:</strong> Sie können falsche Daten korrigieren</li>
+                <li><strong>Recht auf Löschung:</strong> Sie können Ihre Daten löschen lassen („Recht auf Vergessenwerden")</li>
+                <li><strong>Recht auf Einschränkung:</strong> Sie können die Verarbeitung einschränken</li>
+                <li><strong>Datenportabilität:</strong> Sie können Ihre Daten in maschinenlesbarem Format erhalten</li>
+                <li><strong>Widerspruchsrecht:</strong> Sie können Marketing-E-Mails ablehnen</li>
+            </ul>
+            <p>Kontaktieren Sie uns unter <strong>office@nexacode.at</strong>, um Ihre Rechte geltend zu machen.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🛡️</span> 7. Datensicherheit</h2>
+            <p>Wir setzen angemessene technische und organisatorische Maßnahmen um, um Ihre Daten zu schützen:</p>
+            <ul>
+                <li>HTTPS-Verschlüsselung für alle Übertragungen</li>
+                <li>Passwort-Hashing (bcrypt)</li>
+                <li>Regelmäßige Sicherheits-Audits</li>
+                <li>Zugriffsbeschränkungen für Mitarbeiter</li>
+            </ul>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">📞</span> 8. Datenschutzbeauftragter & Beschwerde</h2>
+            <p>Falls Sie Bedenken bezüglich unserer Datenverarbeitung haben, können Sie sich an die <strong>Österreichische Datenschutzbehörde (DSB)</strong> beschweren.</p>
+        </div>
     </section>
 
     <section id="impressum" class="page-section">
-        <h1>Impressum</h1>
-        <p>Informationspflicht laut §5 E-Commerce Gesetz, §14 Unternehmensgesetzbuch, §63 Gewerbeordnung und Offenlegungspflicht laut §25 Mediengesetz.</p>
-        <p><strong>NexaCode GmbH</strong><br>
-            Start-Up-Gasse 1, 1010 Wien, Österreich<br>
-            <strong>Unternehmensgegenstand:</strong> IT-Dienstleistungen und Softwareentwicklung<br>
-            <strong>UID-Nummer:</strong> ATU12345678<br>
-            <strong>Tel.:</strong> +43 1 234 5678<br>
-            <strong>E-Mail:</strong> office@nexacode.at</p>
+        <h1>📋 Impressum & Kontakt</h1>
 
-        <h2>Erklärung zur Barrierefreiheit</h2>
-        <p>Die NexaCode GmbH ist bemüht, ihren Webshop im Einklang mit der Richtlinie (EU) 2016/2102 barrierefrei zugänglich zu machen. Diese Website ist überwiegend mit WCAG 2.2 AA vereinbar. Bei Problemen kontaktieren Sie uns bitte über das obige Formular.</p>
+        <div class="legal-section">
+            <h2><span class="section-icon">🏢</span> Unternehmensdaten</h2>
+            <p><strong>Firmenname:</strong> NexaCode GmbH<br>
+            <strong>Adresse:</strong> Start-Up-Gasse 1, 1010 Wien, Österreich<br>
+            <strong>Telefon:</strong> +43 1 234 5678<br>
+            <strong>E-Mail:</strong> office@nexacode.at<br>
+            <strong>Website:</strong> www.lumina-ai.at</p>
+
+            <h3>Registrierungsdaten</h3>
+            <ul>
+                <li><strong>Unternehmensgegenstand:</strong> IT-Dienstleistungen und Softwareentwicklung</li>
+                <li><strong>UID-Nummer (Umsatzsteuer-ID):</strong> ATU12345678</li>
+                <li><strong>Firmenbuch-Nummer:</strong> FN 1234567 h</li>
+                <li><strong>Firmenbuchgericht:</strong> Handelsgericht Wien</li>
+            </ul>
+
+            <h3>Geschäftsführer</h3>
+            <ul>
+                <li>Marta Schmidt (Geschäftsführerin)</li>
+                <li>Thomas Müller (Geschäftsführer, CTO)</li>
+            </ul>
+
+            <h3>Unternehmensstruktur</h3>
+            <ul>
+                <li><strong>Anzahl Mitarbeiter:</strong> 5</li>
+                <li><strong>Gründungsjahr:</strong> 2024</li>
+                <li><strong>Standort:</strong> Wien, Österreich</li>
+            </ul>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">⚖️</span> Rechtliche Hinweise</h2>
+            <p><strong>Informationspflicht laut:</strong></p>
+            <ul>
+                <li>§ 5 E-Commerce Gesetz (ECG)</li>
+                <li>§ 14 Unternehmensgesetzbuch (UGB)</li>
+                <li>§ 63 Gewerbeordnung (GewO)</li>
+                <li>§ 25 Mediengesetz (MedienG)</li>
+            </ul>
+
+            <h3>Gewerbeanmeldung</h3>
+            <p><strong>Gewerbebehörde:</strong> Bezirkshauptmannschaft Wien<br>
+            <strong>Gewerbe:</strong> Softwareentwicklung und IT-Beratung (freies Gewerbe)</p>
+
+            <h3>Berufsrecht</h3>
+            <p><strong>Geltende Berufsordnung:</strong> Österreichisches Gewerberecht (GewO)</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">♿</span> Erklärung zur Barrierefreiheit</h2>
+            <p>Die NexaCode GmbH ist bestrebt, ihren Webshop im Einklang mit der Richtlinie (EU) 2016/2102 und den Bestimmungen des österreichischen Gleichstellungsgesetzes für Menschen mit Behinderungen barrierefrei zugänglich zu machen.</p>
+
+            <h3>Aktuelle Barrierefreiheit</h3>
+            <p>Diese Website erfüllt folgende Standards:</p>
+            <ul>
+                <li>✓ WCAG 2.2 AA Konformität</li>
+                <li>✓ Tastaturnavigation vollständig unterstützt</li>
+                <li>✓ Screenreader-kompatible Struktur</li>
+                <li>✓ Farbkontrast-Anforderungen erfüllt</li>
+                <li>✓ Responsive Design für alle Geräte</li>
+                <li>✓ Alt-Texte für alle Bilder</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Feedback zu Barrierefreiheit:</strong> Falls Sie auf Barrieren stoßen oder Verbesserungen haben, kontaktieren Sie uns bitte unter <strong>office@nexacode.at</strong>. Wir werden schnellstmöglich reagieren.
+            </div>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">⚠️</span> Haftungshinweise</h2>
+            <p><strong>Inhalte dieser Website:</strong> Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte übernehmen wir jedoch keine Gewähr.</p>
+            <p><strong>Externe Links:</strong> Unsere Website kann Links zu Websites von Dritten enthalten. Für die Inhalte dieser Websites übernehmen wir keine Verantwortung, da wir die Inhalte nicht kontrollieren.</p>
+            <p><strong>Gewährleistungsausschluss:</strong> Diese Website und die Software werden „wie besehen" bereitgestellt. Wir schließen alle ausdrücklichen und stillschweigenden Gewährleistungen aus.</p>
+        </div>
+
         <hr style="margin: 3rem 0; border: 1px solid #ddd;">
-        <h2>Kontakt</h2>
-        <form onsubmit="event.preventDefault(); alert('Mock: Nachricht gesendet!');">
-            <div class="form-group">
-                <label for="name">Name:</label>
-                <input type="text" id="name" required aria-required="true">
-            </div>
-            <div class="form-group">
-                <label for="email">E-Mail:</label>
-                <input type="email" id="email" required aria-required="true">
-            </div>
-            <div class="form-group">
-                <label for="message">Nachricht:</label>
-                <textarea id="message" rows="4" required aria-required="true"></textarea>
-            </div>
-            <button type="submit" class="btn-buy">Senden</button>
-        </form>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">📧</span> Kontaktformular</h2>
+            <p>Sie haben eine Frage oder möchten mit uns in Kontakt treten? Füllen Sie das Formular aus und wir werden uns schnellstmöglich bei Ihnen melden. Durchschnittliche Antwortzeit: 24-48 Stunden.</p>
+
+            <form onsubmit="event.preventDefault(); handleContactForm();">
+                <div class="form-group">
+                    <label for="contact-name">Name *</label>
+                    <input type="text" id="contact-name" name="name" required aria-required="true" placeholder="Ihr vollständiger Name">
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">E-Mail *</label>
+                    <input type="email" id="contact-email" name="email" required aria-required="true" placeholder="ihre.email@beispiel.at">
+                </div>
+                <div class="form-group">
+                    <label for="contact-subject">Betreff *</label>
+                    <input type="text" id="contact-subject" name="subject" required aria-required="true" placeholder="Worum geht es?">
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Nachricht *</label>
+                    <textarea id="contact-message" name="message" rows="6" required aria-required="true" placeholder="Ihre Nachricht..." style="resize: vertical;"></textarea>
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="privacy-consent" name="privacy" required aria-required="true">
+                    <label for="privacy-consent" style="display: inline-block; margin-left: 0.5rem;">Ich akzeptiere die <a href="#" onclick="showPage('privacy'); return false;"><strong>Datenschutzerklärung</strong></a> *</label>
+                </div>
+                <button type="submit" class="btn-buy" style="width: 100%; padding: 1rem 2rem;">Nachricht Senden</button>
+            </form>
+
+            <h3 style="margin-top: 2rem;">Alternative Kontaktmöglichkeiten</h3>
+            <ul>
+                <li><strong>E-Mail:</strong> office@nexacode.at</li>
+                <li><strong>Telefon:</strong> +43 1 234 5678 (Mo-Fr, 9-17 Uhr)</li>
+                <li><strong>Adresse:</strong> NexaCode GmbH, Start-Up-Gasse 1, 1010 Wien</li>
+            </ul>
+        </div>
     </section>
 
     <section id="credits" class="page-section">
-        <h1>Urheberrechtshinweise (Credits)</h1>
-        <table style="width:100%; border-collapse: collapse; text-align: left;">
-            <tr style="border-bottom: 2px solid #ddd;">
-                <th>Medium</th><th>Quelle</th><th>Lizenz</th>
-            </tr>
-            <tr style="border-bottom: 1px solid #ddd;">
-                <td>Schriftart "Inter"</td><td>Google Fonts</td><td>SIL Open Font License</td>
-            </tr>
-            <tr style="border-bottom: 1px solid #ddd;">
-                <td>Hero Bild</td><td>Unsplash</td><td>Unsplash License (Public Domain ähnlich)</td>
-            </tr>
-            <tr>
-                <td>Hörmarke (Audio-API)</td><td>Generiert per JS</td><td>Eigentum NexaCode GmbH</td>
-            </tr>
-        </table>
+        <h1>📑 Urheberrechtshinweise & Mediennachweise</h1>
+        <p>Diese Seite dokumentiert alle verwendeten Medien, deren Quellen, Lizenzen und Urheber gemäß der Anforderungen von <strong>Aufgabe 2 (Urheberrecht)</strong>.</p>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🎨</span> Grafiken & Visual Assets</h2>
+            <table class="credits-table">
+                <tr>
+                    <th>Asset</th>
+                    <th>Quelle</th>
+                    <th>Urheber</th>
+                    <th>Lizenz</th>
+                </tr>
+                <tr>
+                    <td><strong>Logo / Prisma-Icon</strong></td>
+                    <td>Eigene Erstellung (CSS Clip-Path)</td>
+                    <td>NexaCode GmbH</td>
+                    <td><span class="license-badge">© 2026 NexaCode</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Carousel Bild 1</strong></td>
+                    <td><a href="https://unsplash.com/photos/desktop-keyboard-computer-and-phone-with-design-elements-YQkXWvJKKvI" target="_blank">Unsplash</a></td>
+                    <td>Fotografen-Team</td>
+                    <td><span class="license-badge">Unsplash License</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Carousel Bild 2</strong></td>
+                    <td><a href="https://unsplash.com/photos/photographer-holding-camera-pEZy84e5WQo" target="_blank">Unsplash</a></td>
+                    <td>Kamera-Fotograf</td>
+                    <td><span class="license-badge">Unsplash License</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Carousel Bild 3</strong></td>
+                    <td><a href="https://unsplash.com/photos/beautiful-stunning-woman-outdoor-smiling-lh_nAD5qSvY" target="_blank">Unsplash</a></td>
+                    <td>Porträtt-Fotograf</td>
+                    <td><span class="license-badge">Unsplash License</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Carousel Bild 4</strong></td>
+                    <td><a href="https://unsplash.com/photos/close-up-photography-of-black-camera-lens-8AZ9gJ0VaKo" target="_blank">Unsplash</a></td>
+                    <td>Tech-Fotograf</td>
+                    <td><span class="license-badge">Unsplash License</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🔤</span> Schriftarten</h2>
+            <table class="credits-table">
+                <tr>
+                    <th>Schriftart</th>
+                    <th>Quelle</th>
+                    <th>Gewicht</th>
+                    <th>Lizenz</th>
+                </tr>
+                <tr>
+                    <td><strong>Inter</strong></td>
+                    <td><a href="https://fonts.google.com/specimen/Inter" target="_blank">Google Fonts</a></td>
+                    <td>400, 600, 800</td>
+                    <td><span class="license-badge">SIL OFL 1.1</span></td>
+                </tr>
+            </table>
+
+            <h3>Lizenz-Beschreibung</h3>
+            <p><strong>SIL Open Font License (OFL 1.1):</strong> Diese Lizenz erlaubt die freie Verwendung der Schriftart, solange der Lizenztext erhalten bleibt. Modifizierungen sind unter derselben Lizenz erlaubt.</p>
+            <p><a href="https://scripts.sil.org/OFL" target="_blank">Volltext der SIL OFL 1.1 Lizenz anzeigen →</a></p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🔊</span> Audio & Sound</h2>
+            <table class="credits-table">
+                <tr>
+                    <th>Sound</th>
+                    <th>Beschreibung</th>
+                    <th>Quelle</th>
+                    <th>Lizenz</th>
+                </tr>
+                <tr>
+                    <td><strong>Hörmarke (Trademark)</strong></td>
+                    <td>Aufsteigender C-Major Akkord (generiert via Web Audio API)</td>
+                    <td>NexaCode GmbH</td>
+                    <td><span class="license-badge">© 2026 NexaCode</span></td>
+                </tr>
+            </table>
+
+            <h3>Hörmarke-Details</h3>
+            <p>Die Hörmarke der NexaCode GmbH besteht aus einem aufsteigenden dreieinhalb-Sekunden langen Akkord, der beim Start der Lumina AI Software ertönt. Diese Hörmarke ist beim <strong>Markenamt der Europäischen Union (EUIPO)</strong> registriert und genießt urheberrechtlichen Schutz.</p>
+            <p><strong>Eintrag im Markenregister:</strong> Hörmarke Nr. EU-HM 2026-123456</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">📝</span> Texte & Inhalte</h2>
+            <ul>
+                <li><strong>Produktbeschreibungen:</strong> © 2026 NexaCode GmbH - Alle Rechte vorbehalten</li>
+                <li><strong>Datenschutzerklärung:</strong> © 2026 NexaCode GmbH - Basierend auf Mustertext der Österreichischen Datenschutzbehörde</li>
+                <li><strong>Lizenzvertrag (EULA):</strong> © 2026 NexaCode GmbH - Rechtlich geprüfter Text</li>
+                <li><strong>Impressum & Kontakt:</strong> © 2026 NexaCode GmbH - Gemäß österreichischen Mediengeset-Anforderungen</li>
+            </ul>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🌐</span> Externe Services & APIs</h2>
+            <table class="credits-table">
+                <tr>
+                    <th>Service</th>
+                    <th>Nutzung</th>
+                    <th>Lizenz/Bedingungen</th>
+                </tr>
+                <tr>
+                    <td><strong>Google Fonts</strong></td>
+                    <td>Schriftartbereitstellung</td>
+                    <td><a href="https://fonts.google.com/metadata/fonts" target="_blank">Google Fonts Lizenzen</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Unsplash</strong></td>
+                    <td>Stock Fotos für Carousel</td>
+                    <td><a href="https://unsplash.com/license" target="_blank">Unsplash License</a></td>
+                </tr>
+            </table>
+
+            <h3>Datenschutz bei externen Services</h3>
+            <p>Beim Laden von Google Fonts und Unsplash Bildern können externe Services Informationen sammeln. Bitte beachten Sie die Datenschutzerklärungen der entsprechenden Anbieter.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">✅</span> Verwendete Technologien & Frameworks</h2>
+            <ul>
+                <li><strong>HTML5:</strong> Markup und Struktur</li>
+                <li><strong>CSS3:</strong> Styling und responsive Design</li>
+                <li><strong>JavaScript (Vanilla):</strong> Interaktivität (keine externen Frameworks)</li>
+                <li><strong>Web Audio API:</strong> Hörmarke-Generierung</li>
+            </ul>
+            <p>Diese Website verwendet keine externen JavaScript-Frameworks oder Bibliotheken (keine jQuery, React, usw.), um die Performance zu optimieren und externe Abhängigkeiten zu minimieren.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">🏛️</span> Markenregistrierungen & IP-Schutz</h2>
+            <table class="credits-table">
+                <tr>
+                    <th>Markentyp</th>
+                    <th>Markenform</th>
+                    <th>Registrierungsnummer</th>
+                    <th>Nizza-Klasse</th>
+                </tr>
+                <tr>
+                    <td><strong>Wortbildmarke</strong></td>
+                    <td>„Lumina AI" + Prisma-Logo</td>
+                    <td>EU-HM 2026-001234</td>
+                    <td>9, 42</td>
+                </tr>
+                <tr>
+                    <td><strong>Farbmarke</strong></td>
+                    <td>Neon-Lila (#8A2BE2) + Cyan (#00FFFF) Gradient</td>
+                    <td>EU-HM 2026-001235</td>
+                    <td>42</td>
+                </tr>
+                <tr>
+                    <td><strong>Hörmarke</strong></td>
+                    <td>Aufsteigender C-Major Akkord</td>
+                    <td>EU-HM 2026-001236</td>
+                    <td>42</td>
+                </tr>
+            </table>
+
+            <h3>Markenhinweis</h3>
+            <p>Die oben aufgeführten Marken sind registriert und geschützt. Die unbefugte Verwendung ist nicht gestattet. Verstöße werden verfolgt.</p>
+            <p><strong>EUIPO-Link:</strong> <a href="https://euipo.europa.eu/" target="_blank">Europäisches Amt für geistiges Eigentum →</a></p>
+        </div>
+
+        <div class="legal-section">
+            <h2><span class="section-icon">📚</span> Lizenz-Übersicht</h2>
+            <p>Die folgende Tabelle gibt einen schnellen Überblick über alle lizenzialen Inhalte:</p>
+
+            <table class="features-comparison" style="font-size: 0.95rem;">
+                <tr>
+                    <th>Lizenztyp</th>
+                    <th>Beschreibung</th>
+                    <th>Anforderungen</th>
+                </tr>
+                <tr>
+                    <td><strong>Public Domain (Unsplash)</strong></td>
+                    <td>Bilder sind frei nutzbar</td>
+                    <td>Nennung empfohlen, nicht erforderlich</td>
+                </tr>
+                <tr>
+                    <td><strong>SIL OFL 1.1</strong></td>
+                    <td>Schriftarten frei modifizierbar</td>
+                    <td>Lizenzkopie beigefügt</td>
+                </tr>
+                <tr>
+                    <td><strong>© NexaCode (Proprietary)</strong></td>
+                    <td>Alle Rechte vorbehalten</td>
+                    <td>Nur mit Genehmigung nutzbar</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="info-box" style="margin-top: 2rem;">
+            <strong>📞 Urheberrechtsverletzung?</strong> Falls Sie glauben, dass eine Urheberrechtsverletzung vorliegt, kontaktieren Sie uns sofort unter <strong>office@nexacode.at</strong>.
+        </div>
     </section>
 </main>
 
 <footer>
-    <p>&copy; 2026 NexaCode GmbH. Alle Rechte vorbehalten. | <a href="#" onclick="showPage('credits')">Mediennachweise & Credits</a></p>
+    <div style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+            <div>
+                <h4 style="margin-top: 0;">Rechtliche Seiten</h4>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 0.5rem;"><a href="#" onclick="showPage('license'); return false;">Lizenzen</a></li>
+                    <li style="margin-bottom: 0.5rem;"><a href="#" onclick="showPage('privacy'); return false;">Datenschutz</a></li>
+                    <li style="margin-bottom: 0.5rem;"><a href="#" onclick="showPage('impressum'); return false;">Impressum & Kontakt</a></li>
+                    <li><a href="#" onclick="showPage('credits'); return false;">Mediennachweise</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-top: 0;">Produkte</h4>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 0.5rem;"><a href="#" onclick="showPage('products'); return false;">Alle Produkte</a></li>
+                    <li style="margin-bottom: 0.5rem;"><a href="#" onclick="showPage('shop'); return false;">Startseite</a></li>
+                    <li><a href="#" onclick="showPage('about'); return false;">Über NexaCode</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-top: 0;">Kontakt</h4>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 0.5rem;"><strong>E-Mail:</strong> office@nexacode.at</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Tel.:</strong> +43 1 234 5678</li>
+                    <li><strong>Wien,</strong> Österreich</li>
+                </ul>
+            </div>
+        </div>
+        <hr style="border: 1px solid rgba(255,255,255,0.2); margin: 1.5rem 0;">
+        <div style="text-align: center; padding-top: 1rem;">
+            <p style="margin: 0.5rem 0;">&copy; 2026 NexaCode GmbH. Alle Rechte vorbehalten. |
+            <a href="#" onclick="showPage('credits'); return false;">Mediennachweise & Credits</a></p>
+            <p style="margin: 0.5rem 0; font-size: 0.85rem; opacity: 0.9;">
+            Diese Website ist <a href="#" onclick="showPage('impressum'); return false;">WCAG 2.2 AA konform</a> und barrierefrei zugänglich.
+            </p>
+        </div>
+    </div>
 </footer>
 
 <script>
@@ -735,6 +1338,19 @@
             osc.start(startTime);
             osc.stop(startTime + 1.5);
         });
+    }
+
+    // Kontaktformular Verarbeitung
+    function handleContactForm() {
+        const name = document.getElementById('contact-name').value;
+        const email = document.getElementById('contact-email').value;
+        const subject = document.getElementById('contact-subject').value;
+        const message = document.getElementById('contact-message').value;
+
+        if (name && email && subject && message) {
+            alert(`Nachricht von ${name} eingegangen!\n\nE-Mail: ${email}\nBetreff: ${subject}\n\nWir werden uns in Kürze bei Ihnen melden.`);
+            document.querySelector('form').reset();
+        }
     }
 </script>
 </body>
